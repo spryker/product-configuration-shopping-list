@@ -20,6 +20,10 @@ class ProductViewExpander implements ProductViewExpanderInterface
             return $productViewTransfer;
         }
 
+        if ($productConfigurationInstance->getAvailableQuantity() === null) {
+            return $productViewTransfer;
+        }
+
         if ($shoppingListItem->getQuantity() > $productConfigurationInstance->getAvailableQuantity()) {
             $productViewTransfer->setAvailable(false);
         }

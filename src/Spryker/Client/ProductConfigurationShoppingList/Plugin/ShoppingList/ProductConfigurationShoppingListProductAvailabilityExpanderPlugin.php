@@ -20,14 +20,12 @@ class ProductConfigurationShoppingListProductAvailabilityExpanderPlugin extends 
     /**
      * {@inheritDoc}
      * - Sets product view unavailable if its product configuration quantity less than shopping list item quantity.
+     * - Keeps the availability of the product view when its product configuration instance has no available quantity.
      *
      * @api
      *
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
      * @param array<string, mixed> $productData
      * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
      */
     public function expandProductViewTransfer(ProductViewTransfer $productViewTransfer, array $productData, $localeName): ProductViewTransfer
     {
